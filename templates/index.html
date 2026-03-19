@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniData Inventory Management Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-pill"></span>
+                <span class="brand-name">UniData Inventory Management Portal</span>
+            </div>
+        </header>
+
+        <nav class="module-nav">
+            <button class="module-tile active" data-module="orders" type="button">
+                <div class="tile-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                        <rect x="9" y="3" width="6" height="4" rx="1"/>
+                        <line x1="9" y1="12" x2="15" y2="12"/>
+                        <line x1="9" y1="16" x2="13" y2="16"/>
+                    </svg>
+                </div>
+                <div class="tile-body">
+                    <strong class="tile-title">Orders Dashboard</strong>
+                    <span class="tile-desc">Look up order details and line items</span>
+                </div>
+            </button>
+
+            <button class="module-tile" data-module="inventory" type="button">
+                <div class="tile-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                    </svg>
+                </div>
+                <div class="tile-body">
+                    <strong class="tile-title">Inventory Tracking UI</strong>
+                    <span class="tile-desc">Check stock levels and warehouse data</span>
+                </div>
+            </button>
+
+            <button class="module-tile" data-module="customers" type="button">
+                <div class="tile-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <div class="tile-body">
+                    <strong class="tile-title">Customer Management Portal</strong>
+                    <span class="tile-desc">View customer profiles and contact info</span>
+                </div>
+            </button>
+        </nav>
+
+        <main class="module-content">
+            <!-- Orders Panel -->
+            <section class="module-panel" id="orders-panel" data-module="orders">
+                <div class="panel-form">
+                    <h2 class="panel-title">Orders Dashboard</h2>
+                    <p class="panel-hint">Enter an Order ID to retrieve full order details and line items.</p>
+                    <form class="lookup-form" data-endpoint="/api/orders/{value}" data-result-panel="order-result" data-entity-label="Order">
+                        <label for="order-id">Order ID</label>
+                        <div class="input-row">
+                            <input id="order-id" name="value" type="text" placeholder="order-id" required autofocus>
+                            <button type="submit">Fetch</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="result-panel" id="order-result" data-result-type="order">
+                    <div class="empty-state">Enter an Order ID above to view order details here.</div>
+                </div>
+            </section>
+
+            <!-- Inventory Panel -->
+            <section class="module-panel hidden" id="inventory-panel" data-module="inventory">
+                <div class="panel-form">
+                    <h2 class="panel-title">Inventory Tracking UI</h2>
+                    <p class="panel-hint">Enter an Item Code to check stock levels and warehouse location.</p>
+                    <form class="lookup-form" data-endpoint="/api/inventory/{value}" data-result-panel="inventory-result" data-entity-label="Inventory">
+                        <label for="item-code">Item Code</label>
+                        <div class="input-row">
+                            <input id="item-code" name="value" type="text" placeholder="item-code" required>
+                            <button type="submit">Fetch</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="result-panel" id="inventory-result" data-result-type="inventory">
+                    <div class="empty-state">Enter an Item Code above to view inventory details here.</div>
+                </div>
+            </section>
+
+            <!-- Customers Panel -->
+            <section class="module-panel hidden" id="customers-panel" data-module="customers">
+                <div class="panel-form">
+                    <h2 class="panel-title">Customer Management Portal</h2>
+                    <p class="panel-hint">Enter a Customer ID to view profile, address, and contact information.</p>
+                    <form class="lookup-form" data-endpoint="/api/customers/{value}" data-result-panel="customer-result" data-entity-label="Customer">
+                        <label for="customer-id">Customer ID</label>
+                        <div class="input-row">
+                            <input id="customer-id" name="value" type="text" placeholder="customer-id" required>
+                            <button type="submit">Fetch</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="result-panel" id="customer-result" data-result-type="customer">
+                    <div class="empty-state">Enter a Customer ID above to view customer details here.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function valueMarkup(value) {
+            const safe = (value === null || value === undefined || value === "") ? "-" : escapeHtml(value);
+            return `<span class="data-value">${safe}</span>`;
+        }
+
+        function fieldGridMarkup(entries) {
+            return `<div class="data-grid">${entries.map(([label, val]) => `
+                <article class="data-item">
+                    <span class="data-label">${escapeHtml(label)}</span>
+                    ${valueMarkup(val)}
+                </article>`).join("")}
+            </div>`;
+        }
+
+        function renderCustomer(payload) {
+            if (!payload.success) {
+                return `<div class="message-card error-card"><strong>Customer lookup failed</strong><p>${escapeHtml(payload.error || "No data returned")}</p></div>`;
+            }
+            const d = payload.data || {};
+            return `
+                <div class="result-header-row">
+                    <div>
+                        <span class="result-kicker">Customer</span>
+                        <h3>${escapeHtml(`${d.first_name } ${d.last_name }`.trim() || d.customer_id || "Customer")}</h3>
+                    </div>
+                    <span class="result-badge">${escapeHtml(d.customer_id || "N/A")}</span>
+                </div>
+                ${fieldGridMarkup([
+                    ["Company", d.company], ["Phone", d.phone],
+                    ["Phone Type", d.phone_type], ["Address", d.address],
+                    ["City", d.city], ["State", d.state],
+                    ["ZIP", d.zip_code], ["Country", d.country],
+                ])}`;
+        }
+
+        function renderInventory(payload) {
+            if (!payload.success) {
+                return `<div class="message-card error-card"><strong>Inventory lookup failed</strong><p>${escapeHtml(payload.error || "No data returned")}</p></div>`;
+            }
+            const d = payload.data || {};
+            return `
+                <div class="result-header-row">
+                    <div>
+                        <span class="result-kicker">Inventory</span>
+                        <h3>${escapeHtml(d.item_code)}</h3>
+                    </div>
+                </div>
+                ${fieldGridMarkup([
+                    ["Available", d.quantity_available], ["On Hand", d.quantity_on_hand],
+                    ["Allocated", d.quantity_allocated], ["Reorder Level", d.reorder_level],
+                    ["Warehouse", d.warehouse], ["Last Updated", d.last_updated],
+                ])}`;
+        }
+
+        function renderOrder(payload) {
+            if (!payload.success) {
+                return `<div class="message-card error-card"><strong>Order lookup failed</strong><p>${escapeHtml(payload.error || "No data returned")}</p></div>`;
+            }
+            const d = payload.data || {};
+            const items = Array.isArray(d.line_items) ? d.line_items : [];
+            const rows = items.length
+                ? items.map(item => `<tr>
+                    <td>${escapeHtml(item.item_code)}</td>
+                    <td>${escapeHtml(item.color)}</td>
+                    <td>${escapeHtml(item.quantity)}</td>
+                    <td>${escapeHtml(item.unit_price)}</td>
+                    <td>${escapeHtml(item.line_total)}</td>
+                  </tr>`).join("")
+                : `<tr><td colspan="5" class="table-empty">No line items.</td></tr>`;
+            return `
+                <div class="result-header-row">
+                    <div>
+                        <span class="result-kicker">Order</span>
+                        <h3>${escapeHtml(d.order_id || "Order record")}</h3>
+                    </div>
+                    <span class="result-badge">${escapeHtml(d.status || "Unknown")}</span>
+                </div>
+                ${fieldGridMarkup([
+                    ["Customer ID", d.customer_id],
+                    ["Order Date", d.order_date],
+                    ["Total Amount", d.total_amount],
+                ])}
+                <div class="table-wrap">
+                    <table class="result-table">
+                        <thead><tr>
+                            <th>Item</th><th>Color</th><th>Qty</th>
+                            <th>Unit Price</th><th>Line Total</th>
+                        </tr></thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                </div>`;
+        }
+
+        function renderResult(panel, payload) {
+            const type = panel.dataset.resultType;
+            if (type === "customer")  { panel.innerHTML = renderCustomer(payload);  return; }
+            if (type === "order")     { panel.innerHTML = renderOrder(payload);     return; }
+            if (type === "inventory") { panel.innerHTML = renderInventory(payload); }
+        }
+
+        // Navigation
+        const tiles  = document.querySelectorAll(".module-tile");
+        const panels = document.querySelectorAll(".module-panel");
+        const panelMap = { orders: "orders-panel", inventory: "inventory-panel", customers: "customers-panel" };
+
+        tiles.forEach(tile => {
+            tile.addEventListener("click", () => {
+                const mod = tile.dataset.module;
+                tiles.forEach(t  => t.classList.remove("active"));
+                panels.forEach(p => p.classList.add("hidden"));
+                tile.classList.add("active");
+                const activePanel = document.getElementById(panelMap[mod]);
+                activePanel.classList.remove("hidden");
+                const firstInput = activePanel.querySelector("input");
+                if (firstInput) firstInput.focus();
+            });
+        });
+
+        // Lookup
+        async function handleLookup(e) {
+            e.preventDefault();
+            const form = e.currentTarget;
+            const input = form.querySelector("input[name='value']");
+            const rawValue = input.value.trim();
+            if (!rawValue) return;
+
+            const endpoint = form.dataset.endpoint.replace("{value}", encodeURIComponent(rawValue));
+            const resultPanel = document.getElementById(form.dataset.resultPanel);
+            resultPanel.innerHTML = `<div class="empty-state">Loading ${escapeHtml(rawValue)}â€¦</div>`;
+
+            try {
+                const res  = await fetch(endpoint);
+                const data = await res.json();
+                renderResult(resultPanel, data);
+            } catch (err) {
+                renderResult(resultPanel, { success: false, error: err.message });
+            }
+        }
+
+        document.querySelectorAll(".lookup-form").forEach(form => {
+            form.addEventListener("submit", handleLookup);
+        });
+    </script>
+</body>

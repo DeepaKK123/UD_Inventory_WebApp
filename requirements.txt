@@ -1,0 +1,17 @@
+# UniData Flask App Requirements
+# ────────────────────────────────
+
+# Core Framework
+Flask==3.0.0
+Flask-CORS==4.0.0
+
+# UniData / UOPY
+uopy>=1.0.0
+
+# Development / Utilities
+python-dotenv==1.0.0
+Werkzeug==3.0.1
+
+# Optional: For production deployment
+# gunicorn==21.2.0
+# python-dotenv==1.0.0
